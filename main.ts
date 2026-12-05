@@ -1,5 +1,100 @@
-let mySprite = sprites.create(assets.image`personaje`, SpriteKind.Player)
-controller.moveSprite(mySprite)
+controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
+    if (mySprite.isHittingTile(CollisionDirection.Bottom)) {
+        mySprite.vy = -200
+    }
+})
+controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
+    if (Mirando_derecha) {
+        espada = sprites.createProjectileFromSprite(img`
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . f f f . . . . . . . 
+            . . . . . f f 8 f f . . . . . . 
+            . . . . . f 8 8 8 f . . . . . . 
+            . f . . . f f 8 8 f . . . . . . 
+            . . f . f f f f f f . . . . . . 
+            . . . f f . . . . . . . . . . . 
+            . . . f f . . . . . . . . . . . 
+            . . f . . f . . . . . . . . . . 
+            . . . . . . f . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            `, mySprite, 80, 0)
+        sprites.destroy(espada, effects.spray, 150)
+    } else {
+        espada = sprites.createProjectileFromSprite(img`
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . . . . . . . . . . . . . . . 
+            . . f f f . . . . . . . . . . . 
+            . f 8 8 f f . . . . . . . . . . 
+            . f 8 8 8 f . . . . . . . . . . 
+            . f 8 8 8 8 f . . . . . . . . . 
+            . f f f f f f . . . . . . . . . 
+            . . . . . . f f . . f f . . . . 
+            . . . . . . . . f f f . . . . . 
+            . . . . . . . . f f f . . . . . 
+            . . . . . . . . f f f f . . . . 
+            . . . . . . . f . . . . . . . . 
+            `, mySprite, -80, 0)
+        sprites.destroy(espada, effects.spray, 150)
+    }
+})
+controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
+    mySprite.setImage(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . f f f . . . . . . . 
+        . . . . . . f f f . . . . . . . 
+        . . . . . f f . f f . . . . . . 
+        . f . . . . f f . . . . . . . . 
+        . f . . . . f f . . . . . . . . 
+        . . f . . . f . . . . . . . . . 
+        . . f . . . f . . . . . . . . . 
+        . . f . . . f . . . . . . . . . 
+        . f f . f f f f f . . . . . . . 
+        . f f . . . f . . . . . . . . . 
+        . f f . . . f . . . . . . . . . 
+        . . . f f f f . . . . . . . . . 
+        `)
+    Mirando_derecha = false
+})
+controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
+    mySprite.setImage(img`
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . . . . . . 
+        . . . . . . . . . . . f f f . . 
+        . . . f f f f . . . . f f f . . 
+        . . f f . . f . . . f f f f f . 
+        . . f f . . f . . . . f f f . . 
+        . . . f f . f . . . . . f . . . 
+        . . . f f f . . . f f . f f . . 
+        . . f f . f . . . f . f . f . . 
+        . f f . . f f . . f . f f f . . 
+        . f . . . . f f . f . . . . . . 
+        . f . . . . . . f f . . . . . . 
+        . f . . . . . . f f . . . . . . 
+        . . f . . . . . . . . . . . . . 
+        . . f . . . . . . . . . . 1 . . 
+        `)
+    Mirando_derecha = true
+})
+let espada: Sprite = null
+let Mirando_derecha = false
+let mySprite: Sprite = null
+mySprite = sprites.create(assets.image`personaje`, SpriteKind.Player)
+controller.moveSprite(mySprite, 100, 0)
+mySprite.top = 0
+tiles.setCurrentTilemap(tilemap`level1`)
 scene.setBackgroundImage(img`
     9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999966666699969999999999999999999999999999999999999999999999999999
     9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
@@ -122,4 +217,23 @@ scene.setBackgroundImage(img`
     4ddddddd4d444dd4dd4ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd4ddddddddddddddddddddddddddddddd4ddddddddddddddddddddddddddddd4ddddddddd
     dddddddddd444ddddd3ddddddddddddd4ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd44dddddddddddddddddddddddddddddddddd4ddddddddd
     `)
-mySprite.x = 0
+mySprite.ay = 300
+Mirando_derecha = true
+let mySprite2 = sprites.create(img`
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    . . . . . . . . . . . . . . . . 
+    `, SpriteKind.Enemy)
