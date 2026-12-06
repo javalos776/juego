@@ -88,12 +88,19 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
         `)
     Mirando_derecha = true
 })
+scene.onOverlapTile(SpriteKind.Player, sprites.dungeon.floorDark2, function (sprite, location) {
+    scene.setBackgroundImage(assets.image`fondo dos`)
+    tiles.setCurrentTilemap(tilemap`level2`)
+    tiles.placeOnRandomTile(mySprite, sprites.dungeon.floorLight0)
+})
 let espada: Sprite = null
 let Mirando_derecha = false
 let mySprite: Sprite = null
 mySprite = sprites.create(assets.image`personaje`, SpriteKind.Player)
+game.showLongText("Egipto, 1865, castillo 1/7/1865", DialogLayout.Top)
 controller.moveSprite(mySprite, 100, 0)
 mySprite.top = 0
+mySprite.setPosition(14, 66)
 tiles.setCurrentTilemap(tilemap`level1`)
 scene.setBackgroundImage(img`
     9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999966666699969999999999999999999999999999999999999999999999999999
@@ -224,16 +231,21 @@ let mySprite2 = sprites.create(img`
     . . . . . . . . . . . . . . . . 
     . . . . . . . . . . . . . . . . 
     . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
-    . . . . . . . . . . . . . . . . 
+    . . . . . f f f f f . . . . . . 
+    . . . . . f 9 9 9 f . . . . . . 
+    . . . . . f 9 9 9 f . . . . . . 
+    . . . . . f f f f f . . . . . . 
+    . . . . . . . f . . . . . . . . 
+    . . . . . . f f f . . . . . . . 
+    . . . . . f . f . f . . . . . . 
+    . . . . f . . f . . f . . . . . 
+    . . . . . . f . f . . . . . . . 
+    . . . . . f . . . f . . . . . . 
+    . . . . f f . . . f f . . . . . 
     . . . . . . . . . . . . . . . . 
     `, SpriteKind.Enemy)
+game.showLongText("salta con botón B, ataca con botón A", DialogLayout.Top)
+mySprite2.setPosition(137, 79)
+mySprite2.sayText("tengo las cinco gemas del tiempo")
+sprites.destroy(mySprite2, effects.spray, 1000)
+mySprite.sayText("Nooo!", 200, false)
